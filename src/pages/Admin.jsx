@@ -259,7 +259,10 @@ export default function Admin() {
     const todaySids = sidsOf(views.filter(v => inRange(v.ts ?? 0, todayStart.getTime(), Infinity)));
     const monthSids = sidsOf(views.filter(v => inRange(v.ts ?? 0, monthStart.getTime(), Infinity)));
     const ySids = sidsOf(views.filter(v => inRange(v.ts ?? 0, yStart, todayStart.getTime())));
-    const online = new Set(humanEvents.filter(e => e.type === 'heartbeat' && now - (e.ts ?? 0) < 60e3).map(e => e.sid)).size;
+    /* group by device fingerprint, not sid — localStorage ids are per-origin,
+       so the same browser on localhost/prod/pages.dev would count multiple times */
+    const fp = e => [e.ua, e.screen, e.tz, e.lang, e.mobile].join('|');
+    const online = new Set(humanEvents.filter(e => e.type === 'heartbeat' && now - (e.ts ?? 0) < 60e3).map(fp)).size;
     const series = days => Array.from({ length: 14 }, (_, i) => {
       const d = new Date(now - (13 - i) * day);
       const key = dayKey(d.getTime());
