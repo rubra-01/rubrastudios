@@ -1,4 +1,4 @@
-import { db } from './supabase.js';
+import { db, supabase } from './supabase.js';
 
 /* one visitor id per browser, shared across all *.rubrastudios.site subdomains
    via a domain cookie; falls back to localStorage on other hosts (localhost, pages.dev) */
@@ -57,4 +57,12 @@ if (!isBot() && typeof document !== 'undefined' && !location.pathname.startsWith
   beat();
   setInterval(() => { if (document.visibilityState === 'visible') beat(); }, 15000);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') beat(); });
+
+  /* realtime presence — admin sees exactly who is connected right now */
+  if (supabase) {
+    const ch = supabase.channel('rubra-online', { config: { presence: { key: sessionId } } });
+    ch.subscribe(async status => {
+      if (status === 'SUBSCRIBED') await ch.track({ vid: sessionId, host: location.hostname });
+    });
+  }
 }

@@ -173,6 +173,7 @@ export default function Admin() {
   const [leads, setLeads] = useState([]);
   const [events, setEvents] = useState([]);
   const [works, setWorks] = useState([]);
+  const [presenceOnline, setPresenceOnline] = useState(null);
   const [jobs, setJobs] = useState([]);
   const [openLead, setOpenLead] = useState(null);
   const [toast, setToast] = useState(null);
@@ -248,7 +249,20 @@ export default function Admin() {
       .on('postgres_changes', { event: '*', schema: 'public', table: 'works' }, upsert(setWorks))
       .on('postgres_changes', { event: '*', schema: 'public', table: 'jobs' }, upsert(setJobs))
       .subscribe();
-    return () => { supabase.removeChannel(ch); };
+
+    /* live presence — exact count of connected visitors right now */
+    const presence = supabase.channel('rubra-online');
+    presence.on('presence', { event: 'sync' }, () => {
+      const vids = new Set();
+      Object.values(presence.presenceState()).forEach(states =>
+        states.forEach(p => {
+          if (p?.vid && typeof p.host === 'string' && p.host.endsWith('rubrastudios.site')) vids.add(p.vid);
+        })
+      );
+      setPresenceOnline(vids.size);
+    }).subscribe();
+
+    return () => { supabase.removeChannel(ch); supabase.removeChannel(presence); };
   }, [authed]);
 
   useEffect(() => {
@@ -270,12 +284,13 @@ export default function Admin() {
     const todaySids = sidsOf(views.filter(v => inRange(v.ts ?? 0, todayStart.getTime(), Infinity)));
     const monthSids = sidsOf(views.filter(v => inRange(v.ts ?? 0, monthStart.getTime(), Infinity)));
     const ySids = sidsOf(views.filter(v => inRange(v.ts ?? 0, yStart, todayStart.getTime())));
-    /* unique visitor ids (cookie-based, shared across subdomains) on the real
-       domain only — localhost/pages.dev previews and the admin itself don't count */
-    const online = new Set(humanEvents.filter(e =>
+    /* live presence count when the realtime channel is connected,
+       otherwise fall back to heartbeat events on the real domain only */
+    const heartbeatOnline = new Set(humanEvents.filter(e =>
       e.type === 'heartbeat' && now - (e.ts ?? 0) < 60e3 &&
       typeof e.host === 'string' && e.host.endsWith('rubrastudios.site')
     ).map(e => e.sid)).size;
+    const online = presenceOnline ?? heartbeatOnline;
     const series = days => Array.from({ length: 14 }, (_, i) => {
       const d = new Date(now - (13 - i) * day);
       const key = dayKey(d.getTime());
@@ -312,7 +327,7 @@ export default function Admin() {
       statusCounts,
       openJobs: jobs.filter(j => (j.status || 'open') === 'open').length,
     };
-  }, [leads, humanEvents, jobs]);
+  }, [leads, humanEvents, jobs, presenceOnline]);
 
   /* ---------- lead actions ---------- */
   const saveLeadStatus = async (id, status) => {
