@@ -164,5 +164,5 @@ export const db = {
 };
 
 export const ADMIN_EMAIL = 'rubra.001@gmail.com';
-export const ADMIN_PASSWORD = 'rubra@studios';
+export const ADMIN_PASSWORD = 'Rubra@studios@123';
 export const WHATSAPP_NUMBER = '919797880882';

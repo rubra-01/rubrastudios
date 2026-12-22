@@ -36,7 +36,7 @@ function AdminLogin({ onLogin }) {
     <div className="admin-login">
       <SoftAurora speed={0.5} scale={1.4} brightness={0.8} color1="#3d0a08" color2="#1a0505" bandHeight={0.3} bandSpread={1.2} spectrum={0.7} opacity={0.8} />
       <form className="card" onSubmit={submit}>
-        <img src="/assets/rubra-mark.png.png" alt="Rubra" style={{ height: 40, marginBottom: 18, filter: 'brightness(0) invert(1)' }} />
+        <img src="/assets/rubra-logo-white.png" alt="Rubra" style={{ height: 40, marginBottom: 18 }} />
         <h1>Studio Admin</h1>
         <p style={{ color: 'rgba(255,255,255,.55)', fontSize: 13.5, marginTop: 6 }}>Sign in to manage leads, roles, work and analytics.</p>
         <label>Email</label>
@@ -448,7 +448,7 @@ export default function Admin() {
     <div className="admin-wrap">
       <div className="admin-shell">
         <aside className="admin-side">
-          <img src="/assets/rubra-mark.png.png" alt="Rubra" />
+          <img src="/assets/rubra-logo-white.png" alt="Rubra" />
           <nav style={{ marginTop: 22 }}>
             {nav.map(([k, l]) => (
               <a key={k} href="#" className={tab === k ? 'on' : ''} onClick={e => { e.preventDefault(); setTab(k); }}>{l}</a>

@@ -22,6 +22,7 @@
   left: 50%;
   display: flex;
   flex-direction: row;
+  transform-style: preserve-3d;
   cursor: pointer;
   transform-origin: 50% 50%;
   will-change: transform;
@@ -30,12 +31,14 @@
 .drift-wall__col {
   position: relative;
   width: calc(var(--dw-tile-w) + var(--dw-gap));
+  transform-style: preserve-3d;
 }
 
 .drift-wall__track {
   display: flex;
   flex-direction: column;
   will-change: transform;
+  transform-style: preserve-3d;
   animation-name: dw-drift;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
@@ -59,6 +62,7 @@
   height: calc(var(--dw-tile-h) + var(--dw-gap));
   flex: 0 0 auto;
   outline: none;
+  transform-style: preserve-3d;
 }
 
 .drift-wall__inner {
@@ -69,6 +73,7 @@
   overflow: hidden;
   background: #0b0b12;
   opacity: var(--dw-dim);
+  transform: translateZ(0);
   pointer-events: none;
   transition:
     transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
