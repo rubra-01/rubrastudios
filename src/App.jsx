@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Routes, Route, useLocation, useNavigate } from 'react-router-dom';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar.jsx';
 import Footer from './components/Footer.jsx';
 import LeadModal from './components/LeadModal.jsx';
@@ -39,15 +39,9 @@ export default function App() {
   const closeCareer = useCallback(() => setCareer(c => ({ ...c, open: false })), []);
   const closeModal = useCallback(() => setModal(m => ({ ...m, open: false })), []);
   const location = useLocation();
-  const navigate = useNavigate();
   const isAdmin = location.pathname.startsWith('/admin');
-
-  /* worklink.rubrastudios.site serves the WorkLink page */
-  useEffect(() => {
-    if (window.location.hostname.startsWith('worklink.') && location.pathname === '/') {
-      navigate('/worklink', { replace: true });
-    }
-  }, [location.pathname, navigate]);
+  /* worklink.rubrastudios.site serves the WorkLink page at the root URL */
+  const isWorklinkHost = window.location.hostname.startsWith('worklink.');
 
   useEffect(() => {
     const root = document.documentElement;
@@ -86,7 +80,7 @@ export default function App() {
       {!isAdmin && <Navbar onStartProject={openProject} />}
       <main style={isAdmin ? { minHeight: '100vh' } : undefined}>
         <Routes>
-          <Route path="/" element={<Home onStartProject={openProject} />} />
+          <Route path="/" element={isWorklinkHost ? <WorkLink /> : <Home onStartProject={openProject} />} />
           <Route path="/services" element={<Services onStartProject={openProject} />} />
           <Route path="/work" element={<Work />} />
           <Route path="/about" element={<About />} />
