@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Routes, Route, useLocation } from 'react-router-dom';
+import { Routes, Route, useLocation, useNavigate } from 'react-router-dom';
 import Navbar from './components/Navbar.jsx';
 import Footer from './components/Footer.jsx';
 import LeadModal from './components/LeadModal.jsx';
@@ -39,7 +39,15 @@ export default function App() {
   const closeCareer = useCallback(() => setCareer(c => ({ ...c, open: false })), []);
   const closeModal = useCallback(() => setModal(m => ({ ...m, open: false })), []);
   const location = useLocation();
+  const navigate = useNavigate();
   const isAdmin = location.pathname.startsWith('/admin');
+
+  /* worklink.rubrastudios.site serves the WorkLink page */
+  useEffect(() => {
+    if (location.hostname.startsWith('worklink.') && location.pathname === '/') {
+      navigate('/worklink', { replace: true });
+    }
+  }, [location.hostname, location.pathname, navigate]);
 
   useEffect(() => {
     const root = document.documentElement;
