@@ -27,11 +27,12 @@
   --font-serif: 'Instrument Serif', Georgia, serif;
 }
 
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; overscroll-behavior: none; background: #000; }
 body {
   margin: 0;
   background: var(--bg);
+  overscroll-behavior: none;
   color: var(--ink);
   font-family: var(--font-body);
   font-size: 16px;
@@ -154,7 +155,8 @@ p { margin: 0; }
   animation: menuIn .35s cubic-bezier(.22,1,.36,1);
 }
 @keyframes menuIn { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: none; } }
-.mobile-menu-rays { position: absolute; inset: 0; z-index: 0; }
+.mobile-menu-rays { position: absolute; inset: 0; z-index: 0;
+  background: radial-gradient(ellipse 120% 70% at 100% 0%, rgba(255, 34, 34, 0.16), transparent 60%); }
 .mobile-menu > *:not(.mobile-menu-rays) { position: relative; z-index: 1; }
 .mobile-menu a { font-family: var(--font-display); font-size: 30px; font-weight: 700; padding: 10px 0; border-bottom: 1px solid var(--line); }
 
@@ -700,6 +702,15 @@ p { margin: 0; }
   .contact-hero-inner { padding-top: 84px; }
   .stat-grid { grid-template-columns: 1fr 1fr; }
   .leads-table { font-size: 12px; }
+}
+
+/* services page — ambient red glow behind the WebGL topography; also the
+   fallback when mobile GPUs can't run the canvas */
+.services-topo-bg {
+  background:
+    radial-gradient(ellipse 90% 55% at 50% 108%, rgba(255, 45, 30, 0.20), transparent 65%),
+    radial-gradient(ellipse 60% 40% at 12% 4%, rgba(160, 20, 12, 0.14), transparent 60%),
+    radial-gradient(ellipse 55% 45% at 88% 22%, rgba(140, 20, 10, 0.12), transparent 60%);
 }
 
 /* ---------- services detail rows ---------- */

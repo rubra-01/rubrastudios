@@ -59,10 +59,11 @@ export default function Navbar({ onStartProject }) {
               speed={2.5}
               intensity={2}
               spread={2.6}
-              density={12}
+              density={window.innerWidth < 768 ? 7 : 12}
               followMouse={true}
               sharpness={0.8}
               dust={0.5}
+              maxDevicePixelRatio={window.innerWidth < 768 ? 1 : 2}
             />
           </div>
           {links.map(l => (

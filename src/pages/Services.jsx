@@ -68,7 +68,7 @@ export default function Services({ onStartProject }) {
       </section>
 
       <section className="section-tight" style={{ paddingTop: 0, position: 'relative', overflow: 'visible' }}>
-        <div style={{ position: 'absolute', top: '-180px', bottom: 0, left: 0, right: 0 }}>
+        <div className="services-topo-bg" style={{ position: 'absolute', top: '-180px', bottom: 0, left: 0, right: 0 }}>
           <Topography
             color="#ff4f4f"
             lineCount={22}
