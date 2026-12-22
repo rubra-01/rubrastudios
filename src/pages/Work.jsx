@@ -120,7 +120,7 @@ export default function Work() {
                 >
                   <div className="work-thumb">
                     <span className="tag">{w.category}</span>
-                    <img src={w.image} alt={w.title} loading="lazy" />
+                    <img src={w.image} alt={w.title} loading="lazy" onError={e => { e.currentTarget.style.display = 'none'; }} />
                   </div>
                   <div className="work-body">
                     <h3>{w.title}</h3>

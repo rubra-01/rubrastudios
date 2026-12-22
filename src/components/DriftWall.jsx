@@ -208,7 +208,7 @@ const DriftWall = ({
   const renderTile = (item, id, colIndex) => {
     const inner = (
       <span className="drift-wall__inner">
-        <img src={item.image} alt={item.title ?? ''} loading="eager" decoding="async" draggable={false} onLoad={e => e.currentTarget.classList.add('is-loaded')} />
+        <img src={item.image} alt={item.title ?? ''} loading="eager" decoding="async" draggable={false} onLoad={e => e.currentTarget.classList.add('is-loaded')} onError={e => { e.currentTarget.style.display = 'none'; }} />
         <span className="drift-wall__overlay" aria-hidden="true" />
       </span>
     );
