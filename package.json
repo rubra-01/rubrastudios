@@ -1,0 +1,28 @@
+{
+  "name": "rubra-studios",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@hugeicons/core-free-icons": "^4.5.1",
+    "@hugeicons/react": "^1.1.11",
+    "@supabase/supabase-js": "^2.45.4",
+    "@vgpu/wgsl": "^0.6.0",
+    "motion": "^15.0.3",
+    "ogl": "^1.0.11",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.26.2",
+    "three": "^0.180.0",
+    "vgpu": "^0.6.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.2",
+    "vite": "^5.4.8"
+  }
+}
