@@ -64,6 +64,7 @@ export default function Navbar({ onStartProject }) {
               sharpness={0.8}
               dust={0.5}
               intro={window.innerWidth >= 768}
+              ignoreReducedMotion
               maxDevicePixelRatio={window.innerWidth < 768 ? 1 : 2}
             />
           </div>

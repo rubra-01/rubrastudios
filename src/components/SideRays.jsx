@@ -210,6 +210,7 @@ const SideRays = ({
   followMouse = true,
   mouseInfluence = 0.5,
   intro = true,
+  ignoreReducedMotion = false,
   lightMode = false,
   opacity = 1,
   maxDevicePixelRatio = 2,
@@ -266,7 +267,8 @@ const SideRays = ({
     const shader = gl ? link(gl) : null;
     if (!gl || !shader) return;
 
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduced =
+      !ignoreReducedMotion && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const vao = gl.createVertexArray();
     const size = { width: 1, height: 1 };
     const pointer = { x: 0, y: 0, inside: false };
