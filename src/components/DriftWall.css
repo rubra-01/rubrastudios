@@ -50,6 +50,20 @@
   display: flex;
   flex-direction: column;
   will-change: transform;
+  animation-name: dw-drift;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+/* seamless loop: content is `copies` identical copies, so shifting by
+   exactly one copy height (100% / copies) lands on identical tiles */
+@keyframes dw-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0, calc(-100% / var(--dw-copies, 2)), 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drift-wall__track { animation: none; }
 }
 
 .drift-wall__tile {

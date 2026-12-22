@@ -136,31 +136,8 @@ const DriftWall = ({
       pointerDampedRef.current.y += (targetY - pointerDampedRef.current.y) * damp;
       applyPlaneTransform(pointerDampedRef.current.x, pointerDampedRef.current.y);
 
-      if (!reduced) {
-        for (let c = 0; c < trackRefs.current.length; c++) {
-          const meta = columnMeta[c];
-          if (!meta) continue;
-          const paused = wallHoveredRef.current && pauseOnHover;
-          const factor = paused || hoveredColRef.current === c ? 0 : 1;
-          const target = baseVelocities[c] * factor;
-
-          const ease = 1 - Math.exp(-dt / (target === 0 ? 0.16 : 0.28));
-          velocitiesRef.current[c] += (target - velocitiesRef.current[c]) * ease;
-          let next = (offsetsRef.current[c] ?? 0) + velocitiesRef.current[c] * dt;
-          next = ((next % meta.copyHeight) + meta.copyHeight) % meta.copyHeight;
-          offsetsRef.current[c] = next;
-
-          const el = trackRefs.current[c];
-          if (el) el.style.transform = `translate3d(0, ${-next}px, 0)`;
-        }
-      } else {
-        for (let c = 0; c < trackRefs.current.length; c++) {
-          const el = trackRefs.current[c];
-          const meta = columnMeta[c];
-          if (el && meta) el.style.transform = `translate3d(0, ${-(offsetsRef.current[c] ?? 0)}px, 0)`;
-        }
-      }
-
+      /* column drift is pure CSS (see .drift-wall__track animation) —
+         rAF only handles the slow pointer tilt to avoid per-frame paint pops */
       rafRef.current = requestAnimationFrame(animate);
     };
 
@@ -170,7 +147,7 @@ const DriftWall = ({
       rafRef.current = null;
       lastTsRef.current = null;
     };
-  }, [baseVelocities, columnMeta, pauseOnHover, parallax, reduced, applyPlaneTransform]);
+  }, [parallax, reduced, applyPlaneTransform]);
 
   const activate = useCallback((id, index) => {
     activeIdRef.current = id;
@@ -277,7 +254,15 @@ const DriftWall = ({
           const copies = Array.from({ length: meta.copies });
           return (
             <div className="drift-wall__col" key={`col-${c}`}>
-              <div className="drift-wall__track" ref={el => (trackRefs.current[c] = el)}>
+              <div
+                className="drift-wall__track"
+                style={{
+                  '--dw-copies': meta.copies,
+                  animationDuration: `${meta.copyHeight / Math.max(1, Math.abs(baseVelocities[c] ?? speed))}s`,
+                  animationDirection: (baseVelocities[c] ?? 0) < 0 ? 'reverse' : 'normal',
+                  animationDelay: `-${(((c * 0.37) % 1) * meta.copyHeight / Math.max(1, Math.abs(baseVelocities[c] ?? speed))).toFixed(2)}s`,
+                }}
+              >
                 {copies.map((_, copyIndex) =>
                   col.map((item, itemIndex) => renderTile(item, `${c}-${copyIndex}-${itemIndex}`, c))
                 )}
