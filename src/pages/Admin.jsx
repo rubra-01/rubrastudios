@@ -67,17 +67,28 @@ function StatusPill({ status }) {
 
 function Bars({ data, colorA = 'var(--rose)', colorB = 'var(--brand)' }) {
   const max = Math.max(1, ...data.map(d => d.count));
+  const ticks = [max, Math.ceil(max / 2), 0];
   return (
-    <>
-      <div className="mini-bars">
-        {data.map(d => (
-          <div key={d.label} className="bar" style={{ height: `${Math.max(4, (d.count / max) * 100)}%`, background: `linear-gradient(180deg, ${colorA}, ${colorB})` }} title={`${d.label}: ${d.count}`} />
-        ))}
+    <div style={{ display: 'flex', gap: 10 }}>
+      <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', height: 120, fontSize: 10, color: 'rgba(255,255,255,.45)', textAlign: 'right', minWidth: 30, paddingTop: 2, paddingBottom: 26, boxSizing: 'border-box' }}>
+        {ticks.map(t => <span key={t}>{t}</span>)}
       </div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11, color: 'rgba(255,255,255,.4)', marginTop: 8 }}>
-        <span>{data[0]?.label}</span><span>{data[data.length - 1]?.label}</span>
+      <div style={{ flex: 1, minWidth: 0 }}>
+        <div className="mini-bars" style={{ position: 'relative' }}>
+          {[0, 50, 100].map(p => (
+            <div key={p} style={{ position: 'absolute', left: 0, right: 0, bottom: `${p}%`, borderTop: '1px dashed rgba(255,255,255,.12)', pointerEvents: 'none' }} />
+          ))}
+          {data.map(d => (
+            <div key={d.label} className="bar" style={{ height: `${Math.max(4, (d.count / max) * 100)}%`, background: `linear-gradient(180deg, ${colorA}, ${colorB})`, position: 'relative', zIndex: 1 }} title={`${d.label}: ${d.count}`}>
+              {d.count > 0 && (d.count / max) * 100 > 18 && <span style={{ position: 'absolute', top: 4, left: '50%', transform: 'translateX(-50%)', fontSize: 9, fontWeight: 700, color: 'rgba(255,255,255,.9)' }}>{d.count}</span>}
+            </div>
+          ))}
+        </div>
+        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11, color: 'rgba(255,255,255,.4)', marginTop: 8 }}>
+          <span>{data[0]?.label}</span><span>{data[data.length - 1]?.label}</span>
+        </div>
       </div>
-    </>
+    </div>
   );
 }
 
