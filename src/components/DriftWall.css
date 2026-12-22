@@ -16,19 +16,6 @@
   --dw-edge: 40%;
 }
 
-/* edge fade via overlay gradient — no mask-composite, which flickers
-   when combined with the 3D-transformed plane */
-.drift-wall::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 2;
-  background:
-    linear-gradient(to bottom, var(--dw-overlay) 0%, transparent 30%),
-    linear-gradient(to top, var(--dw-overlay) 0%, transparent 30%);
-}
-
 .drift-wall__plane {
   position: absolute;
   top: 50%;

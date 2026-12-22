@@ -85,6 +85,7 @@ export default function Work() {
           dim={0.5}
           overlayColor="#000000"
         />
+        <div className="work-hero-fade" aria-hidden="true" />
         <div className="work-hero-inner container">
           <span className="eyebrow" style={{ color: '#ffb4a8' }}>Portfolio</span>
           <h1>Work that<br /><span className="serif-i">works.</span></h1>
