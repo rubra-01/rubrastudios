@@ -35,6 +35,16 @@ HTMLCanvasElement.prototype.getContext = function (type, ...args) {
   return ctx;
 };
 
+// Hide any image that fails to load — a broken-image placeholder can render
+// as a large white box on some mobile browsers.
+document.addEventListener(
+  'error',
+  e => {
+    if (e.target instanceof HTMLImageElement) e.target.style.display = 'none';
+  },
+  true
+);
+
 // Free slots as soon as a canvas leaves the DOM (route change, modal close,
 // menu close) so later effects can acquire a context again.
 new MutationObserver(mutations => {
