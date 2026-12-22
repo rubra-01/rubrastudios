@@ -44,10 +44,10 @@ export default function App() {
 
   /* worklink.rubrastudios.site serves the WorkLink page */
   useEffect(() => {
-    if (location.hostname.startsWith('worklink.') && location.pathname === '/') {
+    if (window.location.hostname.startsWith('worklink.') && location.pathname === '/') {
       navigate('/worklink', { replace: true });
     }
-  }, [location.hostname, location.pathname, navigate]);
+  }, [location.pathname, navigate]);
 
   useEffect(() => {
     const root = document.documentElement;
