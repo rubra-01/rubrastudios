@@ -52,12 +52,11 @@ export default function Navbar({ onStartProject }) {
       {open && (
         <div className="mobile-menu">
           <div className="mobile-menu-rays" aria-hidden="true">
-            {window.innerWidth >= 768 && (
             <SideRays
               rayColor1="#ff2222"
               rayColor2="#ff8a8a"
               origin="top-right"
-              speed={window.innerWidth < 768 ? 0.4 : 2.5}
+              speed={window.innerWidth < 768 ? 0.8 : 2.5}
               intensity={2}
               spread={2.6}
               density={window.innerWidth < 768 ? 7 : 12}
@@ -65,9 +64,8 @@ export default function Navbar({ onStartProject }) {
               sharpness={0.8}
               dust={0.5}
               intro={window.innerWidth >= 768}
-              maxDevicePixelRatio={2}
+              maxDevicePixelRatio={window.innerWidth < 768 ? 1 : 2}
             />
-            )}
           </div>
           {links.map(l => (
             <NavLink key={l.to} to={l.to} end={l.to === '/'} style={{ color: 'var(--ink)' }}>{l.label}</NavLink>
