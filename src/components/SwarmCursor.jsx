@@ -199,6 +199,7 @@ const SwarmCursor = ({
   settingsRef.current = settings;
 
   useEffect(() => {
+    if (!settingsRef.current.enabled) return undefined;
     const container = containerRef.current;
     const canvas = canvasRef.current;
     const gl = canvas?.getContext('webgl2', {

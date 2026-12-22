@@ -42,6 +42,7 @@ const DriftWall = ({
   dim = 0.55,
   grayscale = false,
   overlayColor = '#060010',
+  maxCopies,
   className = '',
   style
 }) => {
@@ -81,10 +82,10 @@ const DriftWall = ({
     const unit = tileHeight + gap;
     return columnItems.map(col => {
       const copyHeight = Math.max(unit, col.length * unit);
-      const copies = Math.max(2, Math.ceil((containerHeight * 1.6) / copyHeight) + 1);
+      const copies = Math.min(maxCopies ?? Infinity, Math.max(2, Math.ceil((containerHeight * 1.6) / copyHeight) + 1));
       return { copyHeight, copies };
     });
-  }, [columnItems, tileHeight, gap, containerHeight]);
+  }, [columnItems, tileHeight, gap, containerHeight, maxCopies]);
 
   useLayoutEffect(() => {
     if (!containerRef.current) return;

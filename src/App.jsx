@@ -72,7 +72,7 @@ export default function App() {
       clickEffect="burst"
       color="#ffffff"
       accentColor="#ff1f1f"
-      enabled={!isAdmin}
+      enabled={!isAdmin && window.innerWidth >= 768}
       hideCursor={false}
     >
       <ScrollToTop />
