@@ -56,13 +56,14 @@ export default function Navbar({ onStartProject }) {
               rayColor1="#ff2222"
               rayColor2="#ff8a8a"
               origin="top-right"
-              speed={2.5}
+              speed={window.innerWidth < 768 ? 0.4 : 2.5}
               intensity={2}
               spread={2.6}
               density={window.innerWidth < 768 ? 7 : 12}
               followMouse={window.innerWidth >= 768}
               sharpness={0.8}
               dust={0.5}
+              intro={window.innerWidth >= 768}
               maxDevicePixelRatio={window.innerWidth < 768 ? 1 : 2}
             />
           </div>
