@@ -68,7 +68,6 @@ export default function Services({ onStartProject }) {
       </section>
 
       <section className="section-tight" style={{ paddingTop: 0, position: 'relative', overflow: 'visible' }}>
-        {window.innerWidth >= 768 && (
         <div style={{ position: 'absolute', top: '-180px', bottom: 0, left: 0, right: 0 }}>
           <Topography
             color="#ff4f4f"
@@ -87,7 +86,6 @@ export default function Services({ onStartProject }) {
             dpr={1.5}
           />
         </div>
-        )}
         <div className="container" style={{ position: 'relative', zIndex: 1, display: 'grid', gap: 40 }}>
           {SERVICES.map((s, si) => (
             <Reveal key={s.id} id={s.id}>
