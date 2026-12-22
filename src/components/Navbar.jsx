@@ -60,7 +60,7 @@ export default function Navbar({ onStartProject }) {
               intensity={2}
               spread={2.6}
               density={window.innerWidth < 768 ? 7 : 12}
-              followMouse={true}
+              followMouse={window.innerWidth >= 768}
               sharpness={0.8}
               dust={0.5}
               maxDevicePixelRatio={window.innerWidth < 768 ? 1 : 2}
