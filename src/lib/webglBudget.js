@@ -45,6 +45,24 @@ document.addEventListener(
   true
 );
 
+// When the GPU kills a WebGL context, affected canvases can render as solid
+// white blocks on some mobile Chrome builds. Fade the dead canvas out so the
+// dark page background shows instead; restore it if the context comes back.
+document.addEventListener(
+  'webglcontextlost',
+  e => {
+    if (e.target instanceof HTMLCanvasElement) e.target.style.opacity = '0';
+  },
+  true
+);
+document.addEventListener(
+  'webglcontextrestored',
+  e => {
+    if (e.target instanceof HTMLCanvasElement) e.target.style.opacity = '';
+  },
+  true
+);
+
 // Free slots as soon as a canvas leaves the DOM (route change, modal close,
 // menu close) so later effects can acquire a context again.
 new MutationObserver(mutations => {

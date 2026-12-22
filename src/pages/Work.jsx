@@ -37,15 +37,9 @@ const wallItems = [
   { image: U('photo-1486312338219-ce68d2c6f44d'), title: 'App' },
 ];
 
-const wallItemsMobile = wallItems.map(it => ({
-  ...it,
-  image: it.image.replace('w=600', 'w=400'),
-}));
-
 const Star = () => <svg viewBox="0 0 24 24" style={{ width: 14, height: 14, fill: 'currentColor' }}><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8L12 2z"/></svg>;
 
 export default function Work() {
-  const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
   const [filter, setFilter] = useState('All');
   const [extraWorks, setExtraWorks] = useState([]);
   const beamCardRef = useRef(null);
@@ -73,9 +67,8 @@ export default function Work() {
       {/* hero with drift wall */}
       <section className="work-hero">
         <DriftWall
-          items={isMobile ? wallItemsMobile : wallItems}
-          columns={isMobile ? 4 : 5}
-          maxCopies={isMobile ? 2 : undefined}
+          items={wallItems}
+          columns={5}
           tileWidth={190}
           tileHeight={126}
           gap={16}

@@ -28,6 +28,7 @@ const process = [
 ];
 
 export default function Services({ onStartProject }) {
+  const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
   useEffect(() => {
     if (window.location.hash) {
       setTimeout(() => document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ behavior: 'smooth' }), 300);
@@ -44,7 +45,7 @@ export default function Services({ onStartProject }) {
             secondaryColor="#8c1d1d"
             layers={3}
             twist={0.9}
-            threads={72}
+            threads={isMobile ? 48 : 72}
             fiberStyle="dashes"
             depthOfField={0.85}
             hoverEffect="focus"
@@ -53,8 +54,8 @@ export default function Services({ onStartProject }) {
             rotation={8}
             speed={0.7}
             flow={0.9}
-            particles={0.9}
-            sparkle={1}
+            particles={isMobile ? 0.4 : 0.9}
+            sparkle={isMobile ? 0.4 : 1}
             dpr={1}
           />
         </div>
@@ -71,7 +72,7 @@ export default function Services({ onStartProject }) {
         <div className="services-topo-bg" style={{ position: 'absolute', top: '-180px', bottom: 0, left: 0, right: 0 }}>
           <Topography
             color="#ff4f4f"
-            lineCount={22}
+            lineCount={isMobile ? 14 : 22}
             lineWidth={1.2}
             elevation={1}
             foreground={0.2}
@@ -83,7 +84,7 @@ export default function Services({ onStartProject }) {
             fog={0.35}
             hoverEffect="lift"
             clickEffect="pulse"
-            dpr={1.5}
+            dpr={isMobile ? 1 : 1.5}
           />
         </div>
         <div className="container" style={{ position: 'relative', zIndex: 1, display: 'grid', gap: 40 }}>
