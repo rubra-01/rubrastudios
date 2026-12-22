@@ -1,11 +1,22 @@
 import { db } from './supabase.js';
 
-/* one id per browser (localStorage) so multiple tabs count as one visitor */
-let sessionId = localStorage.getItem('rubra_sid');
+/* one visitor id per browser, shared across all *.rubrastudios.site subdomains
+   via a domain cookie; falls back to localStorage on other hosts (localhost, pages.dev) */
+const isRubraHost = location.hostname === 'rubrastudios.site' || location.hostname.endsWith('.rubrastudios.site');
+const cookieName = 'rubra_vid';
+const readCookie = () => (document.cookie.match(new RegExp(`(?:^|; )${cookieName}=([^;]*)`)) || [])[1];
+let sessionId = readCookie() || localStorage.getItem('rubra_vid');
 if (!sessionId) {
   sessionId = (crypto.randomUUID?.() ?? String(Date.now())) + '-' + Math.random().toString(36).slice(2, 8);
-  localStorage.setItem('rubra_sid', sessionId);
 }
+const persistVid = () => {
+  if (isRubraHost) {
+    document.cookie = `${cookieName}=${sessionId}; domain=.rubrastudios.site; path=/; max-age=31536000; samesite=lax`;
+  } else {
+    try { localStorage.setItem('rubra_vid', sessionId); } catch {}
+  }
+};
+persistVid();
 
 export const getSessionId = () => sessionId;
 
@@ -15,6 +26,7 @@ const device = () => ({
   screen: `${screen.width}x${screen.height}`,
   tz: Intl.DateTimeFormat().resolvedOptions().timeZone,
   mobile: /Mobi|Android|iPhone/i.test(navigator.userAgent),
+  host: location.hostname,
 });
 
 /* bots, crawlers, link-preview fetchers and headless browsers don't count as visitors */

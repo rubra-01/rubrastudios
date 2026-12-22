@@ -68,8 +68,11 @@ create table if not exists public.events (
   screen text,
   tz text,
   mobile boolean,
+  host text,
   ts bigint
 );
+
+alter table public.events add column if not exists host text;
 
 alter table public.leads add column if not exists job_id text;
 alter table public.leads add column if not exists job_title text;

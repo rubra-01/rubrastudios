@@ -126,7 +126,10 @@ export const db = {
   async insertEvent(ev) {
     const row = { ts: Date.now(), ...ev };
     if (supabase) {
-      supabase.from('events').insert(row).then(() => {});
+      supabase.from('events').insert(row).then(({ error }) => {
+        /* retry without optional columns if the DB schema is behind the code */
+        if (error) supabase.from('events').insert({ type: row.type, name: row.name, meta: row.meta, path: row.path, sid: row.sid, referrer: row.referrer, ua: row.ua, lang: row.lang, screen: row.screen, tz: row.tz, mobile: row.mobile, ts: row.ts }).then(() => {});
+      });
       return;
     }
     const rows = read(LS.events, []);
