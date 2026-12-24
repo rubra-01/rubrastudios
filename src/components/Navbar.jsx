@@ -30,7 +30,7 @@ export default function Navbar({ onStartProject }) {
       <header className={`nav ${scrolled ? 'scrolled' : ''}`}>
         <div className="container nav-inner">
           <Link to="/" className="brand" aria-label="Rubra home">
-            <img className="brand-icon" src="/assets/rubra-logo-white.png" alt="Rubra" />
+            <img className="brand-icon" src="/assets/rubra-icon.png" alt="Rubra" />
           </Link>
           <nav className="nav-links">
             {links.map(l => (
